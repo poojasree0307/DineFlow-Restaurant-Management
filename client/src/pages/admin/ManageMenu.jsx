@@ -138,7 +138,7 @@ export default function ManageMenu() {
                   <td>{item.rating > 0 ? `${item.rating.toFixed(1)} / 5` : '—'}</td>
                   <td>
                     <div className="table-actions">
-                      <Link to={`/menu/${item._id}`} className="icon-btn" title="View"><Eye size={17} /></Link>
+                      
                       <Link to={`/admin/menu/${item._id}/edit`} className="icon-btn" title="Edit"><Pencil size={17} /></Link>
                       <button type="button" className="icon-btn icon-btn-danger" title="Delete" onClick={() => setDeleting(item)}>
                         <Trash2 size={17} />

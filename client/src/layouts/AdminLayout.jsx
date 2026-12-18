@@ -20,8 +20,6 @@ const NAV_ITEMS = [
   { label: 'Menu', to: '/admin/menu', icon: UtensilsCrossed },
   { label: 'Orders', to: '/admin/orders', icon: ShoppingBag },
   { label: 'Reservations', to: '/admin/reservations', icon: CalendarDays },
-  { label: 'Customers', to: '/admin/customers', icon: Users },
-  { label: 'Activity', to: '/admin/activity', icon: Activity },
 ];
 
 export default function AdminLayout() {
@@ -41,7 +39,7 @@ export default function AdminLayout() {
 
       <aside className="admin-sidebar">
         <div className="admin-sidebar-head">
-          <Link to="/" className="brand" onClick={() => setSidebarOpen(false)}>
+          <Link to="/admin" className="brand" onClick={() => setSidebarOpen(false)}>
             <span className="brand-icon">
               <UtensilsCrossed size={18} />
             </span>
@@ -71,10 +69,7 @@ export default function AdminLayout() {
 
           <div className="admin-nav-divider" />
 
-          <NavLink to="/" className="admin-nav-link" onClick={() => setSidebarOpen(false)}>
-            <Home size={19} />
-            <span>View Website</span>
-          </NavLink>
+          
           <button type="button" className="admin-nav-link admin-nav-logout" onClick={handleLogout}>
             <LogOut size={19} />
             <span>Logout</span>

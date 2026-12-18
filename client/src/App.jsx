@@ -29,8 +29,7 @@ const ManageMenu = lazy(() => import('./pages/admin/ManageMenu'));
 const MenuForm = lazy(() => import('./pages/admin/MenuForm'));
 const ManageOrders = lazy(() => import('./pages/admin/ManageOrders'));
 const ManageReservations = lazy(() => import('./pages/admin/ManageReservations'));
-const ManageCustomers = lazy(() => import('./pages/admin/ManageCustomers'));
-const ActivityPage = lazy(() => import('./pages/admin/Activity'));
+
 
 const PageLoader = () => (
   <div className="page-loader">
@@ -80,8 +79,7 @@ export default function App() {
           <Route path="/admin/menu/:id/edit" element={<MenuForm />} />
           <Route path="/admin/orders" element={<ManageOrders />} />
           <Route path="/admin/reservations" element={<ManageReservations />} />
-          <Route path="/admin/customers" element={<ManageCustomers />} />
-          <Route path="/admin/activity" element={<ActivityPage />} />
+          
         </Route>
 
         <Route path="*" element={<NotFound />} />

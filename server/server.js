@@ -18,7 +18,9 @@ const app = express();
 // ---------------------------------------------------------------------------
 // Security & middleware
 // ---------------------------------------------------------------------------
-app.use(require('helmet')());
+app.use(require('helmet')({
+  crossOriginResourcePolicy: { policy: 'same-site' },
+}));
 
 const cors = require('cors');
 const allowedOrigins = process.env.CLIENT_URL
@@ -56,7 +58,14 @@ app.use('/api/auth', authLimiter);
 
 // Static folder for locally uploaded images
 ensureUploadDir();
-app.use('/uploads', express.static(path.join(__dirname, '..', uploadDir)));
+app.use(
+  '/uploads',
+  (req, res, next) => {
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  },
+  express.static(path.join(__dirname, '..', uploadDir))
+);
 
 // ---------------------------------------------------------------------------
 // Routes

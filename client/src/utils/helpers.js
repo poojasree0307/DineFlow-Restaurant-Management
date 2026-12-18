@@ -69,10 +69,24 @@ export const timeAgo = (value) => {
   return `${days} day${days > 1 ? 's' : ''} ago`;
 };
 
-export const imageUrl = (image) =>
-  image && (image.startsWith('http') || image.startsWith('/uploads'))
-    ? image
-    : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=60';
+export const imageUrl = (image) => {
+  const baseUrl = (
+    import.meta.env.VITE_API_URL ||
+    'http://localhost:5000/api'
+  ).replace(/\/api\/?$/, '');
+
+  if (typeof image === 'string') {
+    if (image.startsWith('http')) {
+      return image;
+    }
+
+    if (image.startsWith('/uploads/')) {
+      return `${baseUrl}${image}`;
+    }
+  }
+
+  return '/no-image.svg';
+};
 
 export const getErrorMessage = (error, fallback = 'Something went wrong. Please try again.') =>
   error?.response?.data?.message || error?.message || fallback;

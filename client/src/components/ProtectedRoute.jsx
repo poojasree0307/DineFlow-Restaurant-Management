@@ -1,3 +1,4 @@
+
 import { Navigate, Outlet } from 'react-router-dom';
 import { useContext } from 'react';
 import AuthContext from '../context/AuthContext';
@@ -14,5 +15,13 @@ export default function ProtectedRoute() {
     );
   }
 
-  return user ? <Outlet /> : <Navigate to="/login" replace />;
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role === 'admin') {
+    return <Navigate to="/admin" replace />;
+  }
+
+  return <Outlet />;
 }
